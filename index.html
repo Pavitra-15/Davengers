@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicPulse - GenAI-Powered Civic Platform</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Access government services, report public issues, simplify complex legal text, and receive personalized assistance through CivicPulse's intelligent GenAI companion.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode" id="app-body">
+    <!-- Accessibility Toolbar -->
+    <div class="accessibility-bar" role="toolbar" aria-label="Accessibility Controls">
+        <div class="accessibility-container">
+            <span class="access-label" id="access-label-text">Accessibility Options:</span>
+            <div class="access-buttons">
+                <button id="btn-text-decrease" class="access-btn" aria-label="Decrease text size" title="Decrease Text Size">A-</button>
+                <button id="btn-text-normal" class="access-btn" aria-label="Normal text size" title="Reset Text Size">A</button>
+                <button id="btn-text-increase" class="access-btn" aria-label="Increase text size" title="Increase Text Size">A+</button>
+                <button id="btn-toggle-contrast" class="access-btn" aria-label="Toggle high contrast mode" title="High Contrast Mode">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg>
+                </button>
+                <button id="btn-toggle-theme" class="access-btn" aria-label="Toggle light and dark mode" title="Toggle Theme">
+                    <span class="theme-icon-light">☀️</span>
+                    <span class="theme-icon-dark">🌙</span>
+                </button>
+            </div>
+            <div class="lang-selector">
+                <label for="app-lang-select" class="sr-only">Select Language</label>
+                <select id="app-lang-select" aria-label="Language Selector">
+                    <option value="en">English (EN)</option>
+                    <option value="es">Español (ES)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="hi">हिन्दी (HI)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout Container -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" role="navigation" aria-label="Main Navigation">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            <defs>
+                                <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f2fe" />
+                                    <stop offset="100%" stop-color="#4facfe" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Civic<span class="accent-text">Pulse</span></span>
+                </div>
+                <div class="badge vercel-badge">Vercel Ready</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span class="nav-label" data-i18n="nav_dashboard">Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="services" id="nav-services">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="nav-label" data-i18n="nav_services">Services</span>
+                </button>
+                <button class="nav-item" data-tab="report" id="nav-report">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span class="nav-label" data-i18n="nav_report">Report Issue</span>
+                </button>
+                <button class="nav-item" data-tab="tracker" id="nav-tracker">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="nav-label" data-i18n="nav_tracker">Complaint Tracker</span>
+                </button>
+                <button class="nav-item" data-tab="ai-tools" id="nav-ai-tools">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span class="nav-label" data-i18n="nav_ai_tools">AI Tools</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name" data-i18n="user_name">John Doe</div>
+                        <div class="user-status" data-i18n="user_role">Verified Citizen</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main" id="main-content" role="main">
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="dashboard" class="content-section active" aria-labelledby="dash-header">
+                <header class="section-header">
+                    <div>
+                        <h1 id="dash-header" class="header-title" data-i18n="dash_welcome">Welcome back, John</h1>
+                        <p class="header-subtitle" data-i18n="dash_subtitle">Here is the current status of your neighborhood and services.</p>
+                    </div>
+                    <div class="header-date" id="live-time-display">July 7, 2026</div>
+                </header>
+
+                <!-- Ticker Banner Alert -->
+                <div class="banner-alert" role="alert">
+                    <div class="alert-pulse"></div>
+                    <div class="alert-content">
+                        <strong data-i18n="alert_title">Civic Alert:</strong> 
+                        <span id="ticker-text" data-i18n="alert_text">Main St. lane closures starting tomorrow for fiber installation. Expect minor delays.</span>
+                    </div>
+                </div>
+
+                <!-- Transparency Dashboard & Key Metrics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value counter" data-target="94.2">0.0</span><span class="stat-unit">%</span>
+                            <h3 class="stat-label" data-i18n="stat_resolution">Issue Resolution Rate</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value counter" data-target="14.5">0.0</span><span class="stat-unit">h</span>
+                            <h3 class="stat-label" data-i18n="stat_time">Avg Response Time</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value counter" data-target="1280">0</span>
+                            <h3 class="stat-label" data-i18n="stat_active">AI Inquiries Today</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value counter" data-target="3">0</span>
+                            <h3 class="stat-label" data-i18n="stat_pending">Your Active Requests</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Recommended Services (GenAI Suggestions) -->
+                    <div class="dash-left panel glass">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="dash_recs_title">Personalized AI Recommendations</h2>
+                            <p class="panel-desc" data-i18n="dash_recs_desc">Based on your residential zone (District 4) and recent activity.</p>
+                        </div>
+                        <div class="recommendations-list">
+                            <div class="rec-card" onclick="switchTab('services')">
+                                <div class="rec-indicator text-blue">GenAI Rec</div>
+                                <h4 class="rec-title" data-i18n="rec1_title">Residential Parking Permit</h4>
+                                <p class="rec-desc" data-i18n="rec1_desc">Your zone permit expires in 14 days. Quick-renew online using AI document autofill.</p>
+                                <div class="rec-action">
+                                    <span data-i18n="rec_action_apply">Apply Now</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </div>
+                            </div>
+                            <div class="rec-card" onclick="switchTab('services')">
+                                <div class="rec-indicator text-purple">New Program</div>
+                                <h4 class="rec-title" data-i18n="rec2_title">Solar Panel Installation Subsidy</h4>
+                                <p class="rec-desc" data-i18n="rec2_desc">District 4 citizens are now eligible for up to 40% reimbursement on residential clean energy.</p>
+                                <div class="rec-action">
+                                    <span data-i18n="rec_action_details">Check Eligibility</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Citizen Submissions Tracking Summary -->
+                    <div class="dash-right panel glass">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="dash_submissions_title">Recent Reports</h2>
+                            <button class="panel-link" onclick="switchTab('tracker')" data-i18n="view_all">View All Tracker &rarr;</button>
+                        </div>
+                        <div class="dashboard-reports-list" id="dashboard-reports-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: SERVICES CENTER -->
+            <section id="services" class="content-section" aria-labelledby="services-header">
+                <header class="section-header">
+                    <div>
+                        <h1 id="services-header" class="header-title" data-i18n="services_title">Government Services Directory</h1>
+                        <p class="header-subtitle" data-i18n="services_subtitle">Find, apply for, and renew municipal permits and licenses with AI guidance.</p>
+                    </div>
+                </header>
+
+                <div class="search-filter-row">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="services-search" placeholder="Search services (e.g. business license, pet permit)..." aria-label="Search services" data-i18n-placeholder="search_services_placeholder">
+                    </div>
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all" data-i18n="cat_all">All</button>
+                        <button class="filter-btn" data-category="permits" data-i18n="cat_permits">Permits & Licenses</button>
+                        <button class="filter-btn" data-category="utilities" data-i18n="cat_utilities">Utilities</button>
+                        <button class="filter-btn" data-category="taxes" data-i18n="cat_taxes">Taxes & Finance</button>
+                    </div>
+                </div>
+
+                <div class="services-grid" id="services-list-container">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- WIZARD FORM MODAL -->
+                <div class="modal-overlay" id="service-wizard-modal" role="dialog" aria-modal="true" aria-labelledby="wizard-modal-title">
+                    <div class="modal-content glass">
+                        <button class="modal-close" id="close-wizard-btn" aria-label="Close form">&times;</button>
+                        
+                        <div class="wizard-header">
+                            <h2 id="wizard-modal-title" class="wizard-title">Apply for Service</h2>
+                            <div class="wizard-progress-steps">
+                                <div class="step-indicator active" id="step-ind-1">1 <span class="step-lbl" data-i18n="step_1">Details</span></div>
+                                <div class="step-indicator" id="step-ind-2">2 <span class="step-lbl" data-i18n="step_2">Address</span></div>
+                                <div class="step-indicator" id="step-ind-3">3 <span class="step-lbl" data-i18n="step_3">Uploads</span></div>
+                                <div class="step-indicator" id="step-ind-4">4 <span class="step-lbl" data-i18n="step_4">Submit</span></div>
+                            </div>
+                        </div>
+
+                        <form id="service-application-form" class="wizard-form-body">
+                            <!-- Step 1 Content -->
+                            <div class="wizard-step-pane active" id="wizard-pane-1">
+                                <h3 class="pane-title" data-i18n="pane1_title">Personal Information</h3>
+                                <div class="form-group">
+                                    <label for="wiz-full-name" data-i18n="lbl_fullname">Full Name *</label>
+                                    <input type="text" id="wiz-full-name" required value="John Doe" placeholder="First and last name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wiz-email" data-i18n="lbl_email">Email Address *</label>
+                                    <input type="email" id="wiz-email" required value="john.doe@civicpulse.org" placeholder="email@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wiz-phone" data-i18n="lbl_phone">Phone Number</label>
+                                    <input type="tel" id="wiz-phone" value="+1 (555) 019-2834" placeholder="+1 (555) 000-0000">
+                                </div>
+                            </div>
+
+                            <!-- Step 2 Content -->
+                            <div class="wizard-step-pane" id="wizard-pane-2">
+                                <h3 class="pane-title" data-i18n="pane2_title">Location Details</h3>
+                                <div class="form-group">
+                                    <label for="wiz-street" data-i18n="lbl_street">Street Address *</label>
+                                    <input type="text" id="wiz-street" required value="742 Evergreen Terrace" placeholder="123 Main St">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="wiz-district" data-i18n="lbl_district">District *</label>
+                                        <select id="wiz-district">
+                                            <option value="District 1">District 1 (Downtown)</option>
+                                            <option value="District 2">District 2 (Westside)</option>
+                                            <option value="District 3">District 3 (Northside)</option>
+                                            <option value="District 4" selected>District 4 (Green Valley)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="wiz-postal" data-i18n="lbl_zip">Postal Code *</label>
+                                        <input type="text" id="wiz-postal" required value="90210" placeholder="12345">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 Content -->
+                            <div class="wizard-step-pane" id="wizard-pane-3">
+                                <h3 class="pane-title" data-i18n="pane3_title">Upload Documents</h3>
+                                <p class="wizard-note" id="wizard-doc-explanation">AI Document verification will run upon uploading. Valid formats: PDF, JPG, PNG.</p>
+                                
+                                <div class="document-upload-box" id="wizard-drop-zone">
+                                    <input type="file" id="wiz-file-input" class="hidden-input" accept="image/*,application/pdf">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <p class="upload-text"><span class="highlight" data-i18n="drag_drop">Drag & drop files</span> <span data-i18n="or_browse">or browse</span></p>
+                                    <p class="upload-subtext" data-i18n="max_size">Max Size: 5MB (Upload Proof of Identity / Lease Agreement)</p>
+                                </div>
+                                <div class="uploaded-files-list" id="wizard-files-list"></div>
+                                
+                                <!-- AI Document Verifier Feedback -->
+                                <div class="ai-status-bubble hidden" id="wizard-ai-feedback">
+                                    <div class="ai-pulse"></div>
+                                    <div class="ai-feedback-text">
+                                        <strong data-text="GenAI Assistant:">GenAI Verification:</strong> <span id="wizard-ai-message">Validating document format and extracting metadata...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 Content -->
+                            <div class="wizard-step-pane" id="wizard-pane-4">
+                                <h3 class="pane-title" data-i18n="pane4_title">Declaration & Submission</h3>
+                                <div class="application-summary-card">
+                                    <h4 id="summary-service-name">Service: Residential Parking Permit</h4>
+                                    <p><strong>Applicant:</strong> <span id="summary-name">John Doe</span></p>
+                                    <p><strong>Address:</strong> <span id="summary-address">742 Evergreen Terrace, District 4</span></p>
+                                    <p><strong>Verified Uploads:</strong> <span id="summary-files">None</span></p>
+                                </div>
+                                <div class="form-checkbox">
+                                    <input type="checkbox" id="wiz-agree" required>
+                                    <label for="wiz-agree" data-i18n="agree_terms">I declare that the information provided is correct, and I consent to AI verification of documents.</label>
+                                </div>
+                            </div>
+
+                            <!-- Navigation buttons -->
+                            <div class="wizard-footer">
+                                <button type="button" class="btn btn-secondary hidden" id="wizard-btn-prev" data-i18n="btn_back">Back</button>
+                                <button type="button" class="btn btn-primary" id="wizard-btn-next" data-i18n="btn_continue">Continue</button>
+                                <button type="submit" class="btn btn-success hidden" id="wizard-btn-submit" data-i18n="btn_submit">Submit Application</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: REPORT AN ISSUE -->
+            <section id="report" class="content-section" aria-labelledby="report-header">
+                <header class="section-header">
+                    <div>
+                        <h1 id="report-header" class="header-title" data-i18n="report_title">Report a Public Issue</h1>
+                        <p class="header-subtitle" data-i18n="report_subtitle">Alert public services of maintenance issues. AI will auto-categorize and dispatch crews.</p>
+                    </div>
+                </header>
+
+                <div class="report-layout">
+                    <!-- Form Container -->
+                    <div class="report-form-panel panel glass">
+                        <form id="public-issue-form">
+                            <div class="form-group">
+                                <label for="issue-type" data-i18n="issue_type_lbl">Issue Type *</label>
+                                <select id="issue-type" required>
+                                    <option value="" disabled selected data-i18n="select_issue_type">Select issue type</option>
+                                    <option value="Pothole" data-i18n="issue_pothole">Pothole or Road Damage</option>
+                                    <option value="Streetlight" data-i18n="issue_streetlight">Broken Streetlight</option>
+                                    <option value="Graffiti" data-i18n="issue_graffiti">Graffiti or Vandalism</option>
+                                    <option value="Dumping" data-i18n="issue_dumping">Trash or Illegal Dumping</option>
+                                    <option value="Water Leak" data-i18n="issue_water">Water Main Leak / Hydrant</option>
+                                    <option value="Other" data-i18n="issue_other">Other Maintenance / Hazard</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="issue-desc" data-i18n="issue_desc_lbl">Description *</label>
+                                <textarea id="issue-desc" required rows="4" placeholder="Describe the problem, approximate size, safety risks..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="issue-urgency" data-i18n="issue_urgency_lbl">Severity / Priority</label>
+                                <div class="priority-selector">
+                                    <label class="priority-label radio-container">
+                                        <input type="radio" name="urgency" value="Low" checked>
+                                        <span class="custom-radio low"></span>
+                                        <span data-i18n="urg_low">Low</span>
+                                    </label>
+                                    <label class="priority-label radio-container">
+                                        <input type="radio" name="urgency" value="Medium">
+                                        <span class="custom-radio med"></span>
+                                        <span data-i18n="urg_med">Medium</span>
+                                    </label>
+                                    <label class="priority-label radio-container">
+                                        <input type="radio" name="urgency" value="High">
+                                        <span class="custom-radio high"></span>
+                                        <span data-i18n="urg_high">High</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="issue-location" data-i18n="issue_loc_lbl">Location Pin *</label>
+                                <input type="text" id="issue-location" readonly required placeholder="Click the grid map on the right to pinpoint location">
+                            </div>
+
+                            <div class="form-group">
+                                <label data-i18n="issue_photo">Attach Photo</label>
+                                <div class="document-upload-box" id="issue-drop-zone">
+                                    <input type="file" id="issue-file-input" class="hidden-input" accept="image/*">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <p class="upload-text"><span class="highlight" data-i18n="drag_drop">Drag & drop photo</span> <span data-i18n="or_browse">or browse</span></p>
+                                </div>
+                                <div class="uploaded-files-list" id="issue-files-list"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_submit_report">Submit Issue Report</button>
+                        </form>
+                    </div>
+
+                    <!-- Map Selector Panel -->
+                    <div class="report-map-panel panel glass">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="map_title">District Interactive Map</h2>
+                            <p class="panel-desc" data-i18n="map_desc">Select a grid sector to set your location coordinates automatically.</p>
+                        </div>
+                        
+                        <div class="map-visual-container">
+                            <div class="city-grid-map" id="map-grid">
+                                <!-- Generated by JS: 6x6 interactive grid map of the city -->
+                            </div>
+                            <div class="map-legend">
+                                <div class="legend-item"><span class="legend-dot green"></span><span data-i18n="leg_resolved">Resolved</span></div>
+                                <div class="legend-item"><span class="legend-dot yellow"></span><span data-i18n="leg_progress">In Progress</span></div>
+                                <div class="legend-item"><span class="legend-dot orange"></span><span data-i18n="leg_review">Under Review</span></div>
+                                <div class="legend-item"><span class="legend-dot blue"></span><span data-i18n="leg_your_pin">Selected Sector</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: COMPLAINT TRACKER -->
+            <section id="tracker" class="content-section" aria-labelledby="tracker-header">
+                <header class="section-header">
+                    <div>
+                        <h1 id="tracker-header" class="header-title" data-i18n="tracker_title">Complaint & Issue Tracking</h1>
+                        <p class="header-subtitle" data-i18n="tracker_subtitle">Follow your reported complaints in real-time with full transparency.</p>
+                    </div>
+                </header>
+
+                <div class="tracker-layout">
+                    <!-- Sidebar list of issues -->
+                    <div class="tracker-sidebar panel glass">
+                        <div class="search-box tracker-search">
+                            <input type="text" id="tracker-id-input" placeholder="Search Report ID (e.g. CP-1234)..." aria-label="Search Report ID" data-i18n-placeholder="search_report_placeholder">
+                            <button id="btn-search-tracker" class="btn btn-small" data-i18n="btn_go">Track</button>
+                        </div>
+                        <h3 class="tracker-sidebar-title" data-i18n="my_submissions">My Filed Tickets</h3>
+                        <div class="tracker-list" id="tracker-submissions-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Details of active selected issue -->
+                    <div class="tracker-details-panel panel glass" id="tracker-details-container">
+                        <!-- Populated by JS based on selection -->
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <p data-i18n="tracker_empty_state">Please select a ticket from the left panel or enter a ticket ID to view progress timeline.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: AI TOOLS -->
+            <section id="ai-tools" class="content-section" aria-labelledby="ai-tools-header">
+                <header class="section-header">
+                    <div>
+                        <h1 id="ai-tools-header" class="header-title" data-i18n="ai_tools_title">GenAI Civic Toolkit</h1>
+                        <p class="header-subtitle" data-i18n="ai_tools_subtitle">Harness Generative AI to decode municipal legalities and understand service policies.</p>
+                    </div>
+                </header>
+
+                <div class="ai-tools-layout">
+                    <!-- Legalese Simplifier -->
+                    <div class="tool-panel panel glass">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="simplifier_title">GenAI Legalese Simplifier</h2>
+                            <p class="panel-desc" data-i18n="simplifier_desc">Paste complex governmental documentation, bylaws, or application policies to receive a highly readable summary.</p>
+                        </div>
+                        <div class="simplifier-body">
+                            <div class="form-group">
+                                <label for="simplifier-input" data-i18n="simplifier_input_lbl">Complex Legal Text</label>
+                                <textarea id="simplifier-input" rows="8" placeholder="Paste the zoning laws, tax criteria, or legal document text here..."></textarea>
+                            </div>
+                            <div class="simplifier-actions">
+                                <button id="btn-quick-sample" class="btn btn-secondary" data-i18n="btn_sample">Load Sample Bylaw</button>
+                                <button id="btn-simplify" class="btn btn-primary" data-i18n="btn_simplify">Simplify Text</button>
+                            </div>
+                            <div class="simplifier-output-box hidden" id="simplifier-output-area">
+                                <div class="ai-tag">GenAI Response</div>
+                                <h3 class="output-title" data-i18n="simplified_explanation">Simplified Explanation</h3>
+                                <div class="output-content" id="simplifier-output-text">
+                                    <!-- Simplification Result -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Document Requirements Guide -->
+                    <div class="tool-panel panel glass">
+                        <div class="panel-header">
+                            <h2 class="panel-title" data-i18n="doc_guide_title">GenAI Document Checklist Guide</h2>
+                            <p class="panel-desc" data-i18n="doc_guide_desc">Select any municipal program to find exact file specifications, required proofs, and tips.</p>
+                        </div>
+                        <div class="doc-guide-body">
+                            <div class="form-group">
+                                <label for="doc-guide-select" data-i18n="doc_guide_select_lbl">Select Service / Program</label>
+                                <select id="doc-guide-select">
+                                    <option value="" disabled selected data-i18n="select_service_program">Choose service...</option>
+                                    <option value="parking" data-i18n="rec1_title">Residential Parking Permit</option>
+                                    <option value="business" data-i18n="service_business_title">Business Operating License</option>
+                                    <option value="construction" data-i18n="service_construction_title">Residential Deck Construction Permit</option>
+                                    <option value="social" data-i18n="service_social_title">Family Childcare Care Subsidy Program</option>
+                                </select>
+                            </div>
+                            <div class="guide-output-box hidden" id="guide-output-area">
+                                <div class="ai-tag">GenAI Checklist</div>
+                                <h3 class="guide-output-title" id="guide-title-name">Required Documents</h3>
+                                <div class="guide-checklist-container" id="guide-checklist-content">
+                                    <!-- Checklists -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PERSISTENT FLOATING CIVICBOT CHAT COMPANION -->
+    <div class="civicbot-trigger" id="bot-trigger" aria-label="Open AI Assistant" title="Open AI Companion">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="trigger-badge" id="bot-badge">1</div>
+    </div>
+
+    <div class="civicbot-chat-container glass hidden" id="bot-chat-pane">
+        <div class="chat-header">
+            <div class="bot-profile-info">
+                <div class="bot-avatar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M12 2v9M8 5h8"/></svg>
+                </div>
+                <div class="bot-details">
+                    <h3 class="bot-name">CivicCompanion</h3>
+                    <div class="bot-status">
+                        <span class="online-indicator"></span>
+                        <span data-i18n="bot_status_text">GenAI Assistant Online</span>
+                    </div>
+                </div>
+            </div>
+            <button class="chat-close-btn" id="close-chat-btn" aria-label="Close Chat">&times;</button>
+        </div>
+        
+        <!-- Chat History -->
+        <div class="chat-messages" id="chat-messages-container">
+            <div class="message system-msg">
+                <p data-i18n="chat_welcome">Hello John, I'm your CivicCompanion! I can answer municipal questions, simplify documents, check checklists, or search for service forms. How can I assist you today?</p>
+            </div>
+            <!-- Dynamic Messages -->
+        </div>
+
+        <!-- Chat Input and suggestion chips -->
+        <div class="chat-footer">
+            <div class="chat-quick-suggestions" id="chat-suggestions">
+                <button class="suggest-chip" data-query="How to report a pothole" data-i18n="chip_pothole">Report Pothole</button>
+                <button class="suggest-chip" data-query="What is the zoning law sample?" data-i18n="chip_zoning">Zoning Laws</button>
+                <button class="suggest-chip" data-query="What docs do I need for a Business License?" data-i18n="chip_bizdocs">Business License Docs</button>
+            </div>
+            <form id="chat-input-form" class="chat-input-wrapper">
+                <input type="text" id="chat-user-input" placeholder="Ask CivicCompanion..." autocomplete="off" aria-label="Message CivicCompanion" data-i18n-placeholder="chat_input_placeholder">
+                <button type="submit" class="chat-send-btn" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
